@@ -76,6 +76,7 @@
     pre {
         background: #232323 !important; /* --surface */
         border-color: #3a3a3a;          /* --border */
+        color: #d4d4d4;                /* dark block needs light text */
     }
 
     --bg: #e5e5e5;
@@ -628,6 +629,10 @@ article {
         padding: 0.15em 0.42em;
         border-radius: 6px;
         color: color-mix(in srgb, var(--accent) 60%, var(--text));
+    }
+    pre code {
+        /* Inline code inside a code block inherits the block's text colour */
+        color: inherit;
     }
     pre {
         background: var(--surface) !important;

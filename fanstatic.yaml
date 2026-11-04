@@ -44,16 +44,16 @@ Params:
       footer: true
     - id: mastodon
       name: Mastodon
-      url: https://fosstodon.org/@MASS4
+      url: https://mastodon.social/@mass4
       icon_class: bi-mastodon
       footer: true
     - id: matrix
       name: Matrix
-      url: https://matrix.to/#/#Mass4:matrix.org
+      url: https://matrix.to/#/#mass4:matrix.org
       icon_class: bi-chat-fill
       footer: true
     - id: discord
       name: Discord
-      url: https://discord.com/channels/1112051704733647058/1112051705316638835
+      url: https://discord.gg/uVmtZwkzfs
       icon_class: bi-discord
       footer: true
