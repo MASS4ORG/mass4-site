@@ -1,5 +1,4 @@
 ---
-draft: true
 title: "Charts for Guinevere"
 date: 2026-11-21
 tags:
