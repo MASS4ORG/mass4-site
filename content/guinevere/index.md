@@ -4,6 +4,7 @@ Description: Build GPU-accelerated C# interfaces with immediate-mode layout, com
 Params:
   The: The UI
   Logo: '/guinevere-badge.svg'
+  SocialImage: '/images/social-guinevere.avif'
 ---
 
 {{< project-hero >}}

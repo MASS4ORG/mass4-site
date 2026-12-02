@@ -1,7 +1,7 @@
 <article>
     <h1>{{ page.Title }}</h1>
     <div class="meta" style="font-family:var(--font-mono);font-size:.85rem;color:var(--faint);margin-bottom:2em">
-        {{ page.Date | date: "%Y-%m-%d" }}
+        {{ page.Date | date: "%Y-%m-%d" }} · {{ page.ReadingTime }} min read
     </div>
 
     {{ page.ContentPreRendered }}
@@ -11,4 +11,8 @@
         {% for tag in page.TagsReference %}<a class="tag" href="{{ tag.Permalink }}" style="margin-right:6px">#{{ tag.Title }}</a>{% endfor %}
     </p>
     {% endif %}
+    <nav style="display: flex; gap: 14px; flex-wrap: wrap; margin-top: 2em">
+        {% if page.Prev %}<a class="tag" href="{{ page.Prev.RelPermalink }}">← {{ page.Prev.Title }}</a>{% endif %}
+        {% if page.Next %}<a class="tag" href="{{ page.Next.RelPermalink }}">{{ page.Next.Title }} →</a>{% endif %}
+    </nav>
 </article>

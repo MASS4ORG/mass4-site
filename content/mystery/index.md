@@ -4,6 +4,7 @@ Description: A game built with Turian that will drive the development of the MEG
 Params:
   The: The Game
   Logo: '/mystery-badge.svg'
+  SocialImage: '/images/social-mystery.avif'
 ---
 
 {{< project-hero >}}

@@ -4,6 +4,7 @@ Description: A component-based 3D game engine and editor, written entirely in mo
 Params:
   The: The Engine
   Logo: '/turian-badge.svg'
+  SocialImage: '/images/social-turian.avif'
 ---
 
 {{< project-hero >}}

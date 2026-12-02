@@ -1,9 +1,16 @@
-<title>{% if page.Title and page.Title != site.Title %}{{ page.Title }} — {{ site.Title }}{% else %}{{ site.Title }} — Eclectic, remote and provoking software{% endif %}</title>
-{% if page.Description != nil and page.Description != "" -%}
-<meta name="description" content="{{ page.Description }}">
-{% elsif site.Params.Description != nil -%}
-<meta name="description" content="{{ site.Params.Description }}">
-{%- endif %}
+{%- assign metaTitle = page.Title | default: site.Title -%}
+{%- assign metaDescription = page.Description | default: page.Params.summary | default: page.Summary | strip_html | strip | default: site.Description | truncate: 160 | escape -%}
+{%- assign baseUrl = site.BaseURL | remove_last: '/' -%}
+{%- assign metaUrl = page.Permalink -%}
+{%- assign imagePath = page.Params.SocialImage | default: '/images/social-preview.avif' -%}
+{%- assign imagePathStart = imagePath | slice: 0, 1 -%}
+{%- if imagePathStart == '/' -%}
+    {%- assign metaImage = baseUrl | append: imagePath -%}
+{%- else -%}
+    {%- assign metaImage = page.PermalinkDir | append: imagePath -%}
+{%- endif -%}
+<title>{% if page.IsHome %}{{ site.Title | escape }} — {{ site.Description | escape }}{% else %}{{ metaTitle | escape }} — {{ site.Title | escape }}{% endif %}</title>
+<meta name="description" content="{{ metaDescription }}">
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -20,14 +27,21 @@
         }
     })();
 </script>
-<link rel="canonical" href="{{ site.BaseURL }}{{ page.Permalink }}">
+<link rel="canonical" href="{{ metaUrl }}">
 <link rel="alternate" type="application/rss+xml" href="/blog/index.xml" title="MASS4 blog">
 
 <!-- Open Graph -->
-<meta property="og:type" content="website">
+<meta property="og:type" content="{% if page.IsPage and page.Section == 'blog' %}article{% else %}website{% endif %}">
 <meta property="og:site_name" content="{{ site.Title }}">
-<meta property="og:title" content="{{ page.Title }}">
-<meta property="og:url" content="{{ site.BaseURL }}{{ page.Permalink }}">
+<meta property="og:title" content="{{ metaTitle | escape }}">
+<meta property="og:description" content="{{ metaDescription }}">
+<meta property="og:url" content="{{ metaUrl }}">
+<meta property="og:image" content="{{ metaImage }}">
+<meta property="og:image:type" content="image/avif">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ metaTitle | escape }}">
+<meta name="twitter:description" content="{{ metaDescription }}">
+<meta name="twitter:image" content="{{ metaImage }}">
 
 <!-- Styles -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -43,5 +57,3 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0b0d12">
-
-{% render 'partials/google-analytics.html' %}

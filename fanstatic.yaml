@@ -1,11 +1,10 @@
 Title: MASS4
 BaseURL: https://mass4.org
-Description: Eclectic, remote and provoking software
+Description: MASS4 builds open tools for game development, including the Turian engine, Guinevere UI library, and Fanstatic site generator.
 
 Theme: mass4
 
 Params:
-  GoogleAnalyticsID: "G-4KBFS34F73"
   Logo: /favicon-32x32.png
   Author:
     Name: "Bruno Massa"

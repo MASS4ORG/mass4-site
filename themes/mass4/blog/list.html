@@ -13,11 +13,13 @@
     {% assign pager = sortedPages | paginate: 10 %}
 
     {% for pageList in pager.PageItems %}
-    <a class="post-card" href="{{ pageList.RelPermalink }}">
-        <div class="meta">{{ pageList.Date | date: "%Y-%m-%d" }}</div>
-        <h3>{{ pageList.Title }}</h3>
-        {% if pageList.Params.summary %}<p>{{ pageList.Params.summary }}</p>{% endif %}
-    </a>
+    <article class="blog-entry">
+        <h2><a href="{{ pageList.RelPermalink }}">{{ pageList.Title }}</a></h2>
+        <div class="meta">{{ pageList.Date | date: "%Y-%m-%d" }} · {{ pageList.ReadingTime }} min read</div>
+        <div class="blog-entry-content">
+            {% render "partials/blog-entry-content.html", entry: pageList %}
+        </div>
+    </article>
     {% endfor %}
 </div>
 

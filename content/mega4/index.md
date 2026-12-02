@@ -4,6 +4,7 @@ Description: One initiative, four interdependent projects worked on in the open 
 Params:
   The: The Initiative
   Logo: '/mega4-badge.svg'
+  SocialImage: '/images/social-mega4.avif'
 ---
 
 {{< project-hero >}}

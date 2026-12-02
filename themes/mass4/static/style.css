@@ -1127,6 +1127,12 @@ article {
     background-color: var(--good-background);
     --c: var(--good);
 }
+.blog-entry {
+    margin-bottom: 5rem;
+}
+.blog-entry > .meta {
+    margin-bottom: 2rem;
+}
 .pillar.hate {
     background-color: var(--bad-background);
     --c: var(--bad);

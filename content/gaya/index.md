@@ -4,6 +4,7 @@ Description: A plugin-driven desktop workbench built on Guinevere — the host T
 Params:
   The: The Platform
   Logo: '/gaya-badge.svg'
+  SocialImage: '/images/social-gaya.avif'
 ---
 
 {{< project-hero >}}

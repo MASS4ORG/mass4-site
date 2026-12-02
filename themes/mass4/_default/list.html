@@ -8,7 +8,7 @@
     <a class="post-card" href="{{ pageList.RelPermalink }}">
         <div class="meta">{{ pageList.Date | date: "%Y-%m-%d" }}</div>
         <h3>{{ pageList.Title }}</h3>
-        {% if pageList.Params.summary %}<p>{{ pageList.Params.summary }}</p>{% endif %}
+        {% if pageList.Params.summary %}<p>{{ pageList.Params.summary }}</p>{% else %}<p>{{ pageList.Summary }}</p>{% endif %}
     </a>
     {% endfor %}
 </div>

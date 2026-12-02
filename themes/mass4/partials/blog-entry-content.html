@@ -1,0 +1,21 @@
+{%- assign body = entry.ContentPreRendered -%}
+{%- assign attributes = 'src,href,poster' | split: ',' -%}
+{%- for resource in entry.Resources -%}
+    {%- assign source = resource.SourceRelativePath | replace: '\', '/' | split: '/' | last | escape -%}
+    {%- assign destination = resource.RelPermalink | escape -%}
+    {%- for attribute in attributes -%}
+        {%- assign original = ' ' | append: attribute | append: '="' | append: source | append: '"' -%}
+        {%- assign rebased = ' ' | append: attribute | append: '="' | append: destination | append: '"' -%}
+        {%- assign body = body | replace: original, rebased -%}
+    {%- endfor -%}
+{%- endfor -%}
+{%- assign prefix = entry.RelPermalinkDir | replace: '/', '-' | prepend: 'post' | append: '-' -%}
+{%- for identifier in entry.Fragments.Identifiers -%}
+    {%- assign scoped = prefix | append: identifier -%}
+    {%- assign originalId = ' id="' | append: identifier | append: '"' -%}
+    {%- assign scopedId = ' id="' | append: scoped | append: '"' -%}
+    {%- assign originalLink = ' href="#' | append: identifier | append: '"' -%}
+    {%- assign scopedLink = ' href="#' | append: scoped | append: '"' -%}
+    {%- assign body = body | replace: originalId, scopedId | replace: originalLink, scopedLink -%}
+{%- endfor -%}
+{{- body | replace: '<img src=', '<img loading="lazy" decoding="async" src=' -}}

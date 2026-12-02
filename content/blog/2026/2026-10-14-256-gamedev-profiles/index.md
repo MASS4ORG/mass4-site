@@ -6,6 +6,7 @@ tags:
   - tools
   - game-engines
 Params:
+  SocialImage: 4-4-4-4-styles.avif
   summary: "Game design has a shared vocabulary for what players feel. Tool makers have none for who builds the game. 256 profiles of game developers in four layers, one question per layer, and the four-letter profile you get by answering them."
   socialmedia: |
     Game design has a vocabulary for what players feel. We have none for who builds the game. 256 gamedev profiles in four layers, one of four answers.
